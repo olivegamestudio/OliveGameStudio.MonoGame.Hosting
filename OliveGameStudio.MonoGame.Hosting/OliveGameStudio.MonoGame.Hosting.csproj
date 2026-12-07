@@ -4,7 +4,7 @@
         <TargetFramework>net8.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <RootNamespace>MonoGameDependencyInjection</RootNamespace>
+        <RootNamespace>OliveGameStudio</RootNamespace>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     </PropertyGroup>
 
@@ -20,10 +20,10 @@
     <PropertyGroup Label="NuGet">
         <PackageId>OliveGameStudio.MonoGame.Hosting</PackageId>
         <Authors>Simon Jefferies</Authors>
-        <Company>Simon Jefferies</Company>
+        <Company>OliveGameStudio</Company>
         <Product>OliveGameStudio.MonoGame.Hosting</Product>
         <Description>Add hosting abilities to a Game class.</Description>
-        <PackageTags>hosting;csharp;dependency;injection;monogame</PackageTags>
+        <PackageTags>hosting;csharp;dependency;injection;monogame;game;register;services</PackageTags>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <RepositoryType>git</RepositoryType>
         <Copyright>Copyright (c) Simon Jefferies</Copyright>
