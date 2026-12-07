@@ -10,9 +10,17 @@ public abstract class HostedGame : Game
 {
     IHost? _host;
 
+    protected GraphicsDeviceManager Graphics { get; }
+    
     protected IHost Host =>
         _host ?? throw new InvalidOperationException("Host is not available until Initialize has run.");
 
+    protected HostedGame()
+    {
+        Graphics = new GraphicsDeviceManager(this);
+        Content.RootDirectory = "Content";
+    }
+    
     protected abstract void ConfigureServices(IServiceCollection services);
 
     protected override void Initialize()
@@ -22,6 +30,8 @@ public abstract class HostedGame : Game
 
         builder.Services.AddSingleton<Game>(this);
         builder.Services.AddSingleton<GraphicsDevice>(GraphicsDevice);
+        builder.Services.AddSingleton<GraphicsDeviceManager>(Graphics);
+        builder.Services.AddSingleton<IGraphicsDeviceService>(Graphics);
         builder.Services.AddSingleton<ContentManager>(Content);
         builder.Services.AddSingleton<GameWindow>(Window);
 
