@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <RootNamespace>MonoGameDependencyInjection</RootNamespace>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MinVer" Version="8.0.0">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*" />
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+    </ItemGroup>
+
+    <PropertyGroup Label="NuGet">
+        <PackageId>OliveGameStudio.MonoGame.Hosting</PackageId>
+        <Authors>Simon Jefferies</Authors>
+        <Company>Simon Jefferies</Company>
+        <Product>OliveGameStudio.MonoGame.Hosting</Product>
+        <Description>Add hosting abilities to a Game class.</Description>
+        <PackageTags>hosting;csharp;dependency;injection;monogame</PackageTags>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <RepositoryType>git</RepositoryType>
+        <Copyright>Copyright (c) Simon Jefferies</Copyright>
+    </PropertyGroup>
+
+</Project>
