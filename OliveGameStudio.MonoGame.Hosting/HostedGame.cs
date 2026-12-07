@@ -1,6 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
 
 namespace MonoGameDependencyInjection;
 
@@ -19,8 +21,8 @@ public abstract class HostedGame : Game
         HostApplicationBuilder builder = Microsoft.Extensions.Hosting.Host.CreateEmptyApplicationBuilder(settings);
 
         builder.Services.AddSingleton<Game>(this);
-        //builder.Services.AddSingleton<GraphicsDevice>(GraphicsDevice);
-        //builder.Services.AddSingleton<ContentManager>(Content);
+        builder.Services.AddSingleton<GraphicsDevice>(GraphicsDevice);
+        builder.Services.AddSingleton<ContentManager>(Content);
         builder.Services.AddSingleton<GameWindow>(Window);
 
         ConfigureServices(builder.Services);
@@ -30,7 +32,7 @@ public abstract class HostedGame : Game
 
         base.Initialize();
     }
-
+    
     protected override void Dispose(bool disposing)
     {
         if (disposing && _host is not null)
